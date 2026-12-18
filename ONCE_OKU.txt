@@ -1,0 +1,26 @@
+Vezir | Windows 64 bit için çalışma paketi
+
+Göktuğ selam,
+
+Önceki teknik devir arşivinden bağımsız olarak bu ZIP'i yeni bir klasöre çıkar. İki paketi birleştirme. Windows 10/11 x64, Python 3.12 x64 ve güncel Edge veya Chrome gerekiyor. Python eksikse https://www.python.org/downloads/windows/ üzerinden Windows 64 bit 3.12 kurulumunu ve Python Launcher'ı seç.
+
+1. ZIP'e sağ tıklayıp Tümünü ayıkla. Yazabildiğin kısa bir yol seç. Vezir-PC klasörünü aç.
+2. CALISTIR.py dosyasını Python ile aç. Alternatif olarak aynı klasörde bir terminal açıp py -3.12 CALISTIR.py yaz.
+3. İlk açılışta internet gerekiyor. Başlatıcı bu klasör içinde ayrı bir .venv oluşturur ve requirements.txt paketlerini PyPI üzerinden kurar. Kurulum hatasında bağlantıyı kontrol et ve aynı komutu yeniden çalıştır. Günlük kullanımda yine CALISTIR.py dosyasını aç.
+4. İlk kontrol için Enter ile 1'i seç. 3B tahtada e2 ve e4'e tıkla, ardından öneri iste. Kamera simülatöründe dokuz gerçek tahta fotoğrafını oynat. Yerel adres http://127.0.0.1:8775/ . Sunucuyu açık tut. Kapatmadan önce oyun kaydını indir.
+
+Üç kullanım seçeneği
+
+1. Tarayıcıda 3B oyun, fotoğraflı simülatör ve USB kamera. USB için izin ver. Beyazlar aşağıdayken 64 karenin dış köşelerini sol üst, sağ üst, sağ alt ve sol alt sırasıyla seç. Tarayıcıdaki kamera hamleleri onay ister. İlk kullanımda mikrofonu da istiyorsan 3'ü seç.
+2. Otomatik sesli masa. Mikrofon, hoparlör, USB kamera ve Windows Türkçe konuşma sesi gerekir. Windows'ta Türkçe konuşma bileşeni ve PowerShell 7 önerilir. Vosk Türkçe modelinin indirilmesini onayla. Kamera listesinden doğru numarayı seç. Standart konumdaki sabit tahtanın a8, h8, h1, a1 dış köşelerini seçip Enter'a bas. Sağ tık geri alır. R seçimi sıfırlar. Esc kapatır. Bir hamle yap, elini çek ve yanıtı bekle. Net hamleler otomatik kabul edilir. Belirsiz adaylarda “evet” veya “hayır” de. “Hamle öner”, “geri al”, “tekrar”, “kapat” komutlarını deneyebilirsin. Ctrl+Alt+Q ses oturumunu kapatır. 15 dakika hareketsiz kalınca sesli deneme kapanır. Yerel oyun sunucusu açık kalabilir. Tahtayı veya kamerayı oynatırsan yeniden kalibre et.
+3. Mikrofonlu 3B oyun. Tarayıcıdan mikrofon izni ver. “Edirne iki Edirne dört” diye dene. 2 ve 3 için Vosk modeli ilk seferde alphacephei.com üzerinden alınır. İnternet sorunu olursa https://alphacephei.com/vosk/models/vosk-model-small-tr-0.3.zip dosyasını indirip açmadan CALISTIR.py ile aynı klasöre koy ve tekrar dene.
+
+Motor ve sınırlar
+
+Stockfish ayrı dağıtılır. Windows sürümünü https://stockfishchess.org/download/ üzerinden edinip kendi işlemcine uygun stockfish ile başlayan .exe dosyasını model klasörüne koy. Aynı klasörde birden fazla sürüm bırakma. STOCKFISH ortam değişkeniyle tam yolu da belirleyebilirsin. Motor olmadan iki yarım hamlelik yerel arama çalışır. Stockfish kalitesinde analiz veya tam ders seçenekleri bekleme. Aktif motoru arayüzde kontrol et.
+
+İki ayrı kamera uygulamasını eşzamanlı açma. Windows paylaşımlı kamera desteği varsa KameraWin.cs yerel olarak derlenir, aksi durumda OpenCV denenir. Bazı USB aygıtlarında siyah görüntü, koyu karede at hareketi ve gölge sorunları gözlendi. Türkçe ses yoksa otomatik masa metni de terminale yazar. Ses modundaki geçersiz hamle açıklaması ve cihaz uyumluluğu yeni fiziksel tahtada henüz doğrulanmadı. Kuralların yapay testi için .venv\Scripts\python.exe takip_test.py komutunu kullan.
+
+Atıf ve kullanım koşulları Atif.txt ve lisans dosyalarında. Bu kopya takım içi PC denemesi içindir. Kart performansını ayrıca ölçelim.
+
+Talha

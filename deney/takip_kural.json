@@ -1,0 +1,37 @@
+{
+  "at": [
+    "b8c6",
+    null,
+    null
+  ],
+  "zayif_at": [
+    null,
+    "b8c6",
+    null
+  ],
+  "duz_alma": [
+    null,
+    null,
+    "Bu yanlış. Piyon düz ilerleyerek taş alamaz. Piyonu ce beş karesine, diğer taşı ce altı karesine geri koy."
+  ],
+  "uc_kare": [
+    null,
+    null,
+    "Bu yanlış. Bu konumda e beş ve e iki arasında geçerli bir hamle yok. Sırayı ve taşları kontrol et."
+  ],
+  "normal": [
+    "e2e4",
+    null,
+    null
+  ],
+  "sabit": [
+    null,
+    null,
+    null
+  ],
+  "tek_kare": [
+    null,
+    null,
+    null
+  ]
+}
