@@ -20,6 +20,8 @@ dialog{padding:25px;border:1px solid var(--line);border-radius:16px;background:v
 .report p,#reason,#critique{font-size:13px;margin:6px 0 0;color:#cfdfd9}
 #cameraFen{font-family:Consolas,monospace;color:#91b4ae;overflow-wrap:anywhere}
 #style{width:100%;border-radius:7px;border:1px solid #486555;background:#172c29;padding:8px;color:#e0eadf;font:14px inherit;margin-top:11px}
+#mySide{width:100%;border-radius:7px;border:1px solid #486555;background:#172c29;padding:8px;color:#e0eadf;font:14px inherit;margin-top:7px}
+#camPick{border-radius:8px;border:1px solid #395452;background:var(--pane);padding:7px 8px;color:#b4e5d2;font-size:13px;max-width:220px;min-height:37px}
 .ctarow{gap:8px}.ctarow #try{padding:10px 14px;background:#33524c}
 #review{width:100%;font-size:13px;margin-top:7px}#engine{min-height:0}
 #viewport{height:calc(100dvh - 367px);min-height:460px}#history{height:62px}
