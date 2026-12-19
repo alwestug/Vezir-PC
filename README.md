@@ -1,12 +1,14 @@
 # Vezir · Satranç stüdyosu (Vezir-PC)
 
-Vezir; 3B satranç tahtası, USB kamera, fotoğraf simülatörü ve **ekran paylaşımı analizi** sunan yerel bir satranç uygulamasıdır. Bu depo 18 Aralık 2026 demo öncesi sürümü içerir.
+Vezir; 3B satranç tahtası, USB kamera, fotoğraf simülatörü ve **ekran paylaşımı analizi** sunan yerel bir satranç uygulamasıdır. Bu depo 19 Aralık 2026 demo öncesi sürümü içerir (18 Aralık ekran analizi/taş tanıma/kamera FPS + 19 Aralık kamera seçici ve "öneri yalnızca oynayan tarafa").
 
 ## Özellikler
 
 - **Ekran analizi:** Arayüzdeki **Ekran analizi** butonu `getDisplayMedia` ile paylaşılan ekranı alır; tahtanın dört dış köşesi (a8, h8, h1, a1) seçildikten sonra yaklaşık 350 ms'de bir okur. Okuma panelinde hücre başlıkları (`a8 · Siyah Kale`) ve taş listesi (`Beyaz: Piyon e2 · Kale a1 …`) gösterilir. Sunucu tarafında `source: "screen"` ayrı bir `EkranTakip` durumu kullanır.
 - **Taş tanıma ve kural uyarısı:** chess.com (neo, classic, wood, glass, gothic, nature, modern, vintage, alpha, cases) ve lichess (cburnett, staunty, merida) setlerinden üretilmiş 156 şablonluk `model/ekran_taslar.npz` bankası; maske/alfa harmanlı NCC, ±2 kaydırma. At, fil, vezir, kral, kale ve piyon tanınır; kural ihlalinde iki ardışık tutarlı karede **“Bu yanlış…”** uyarısı verilir (`core/ihlal.py`, `IhlalBekci`). Uyarı arayüzde `#warning` bandında gösterilir ve tr-TR `speechSynthesis` ile seslendirilir.
 - **Kamera FPS:** Web USB kamerada `track.getCapabilities().frameRate.max` alınıp `applyConstraints` ile desteklenen en yüksek FPS'e çekilir; `#fps` satırında raporlanır. OpenCV tarafında `usb_ses._en_iyi_goruntu()` 1080p'de 60/90/120/240 hedeflerini dener. Kamera yokken güvenli varsayılan metin gösterilir.
+- **Kamera seçici:** Araç çubuğundaki **Kamera:** listesi (`#camPick`) bilgisayardaki video girişlerini gösterir (USB kamera, laptop kamerası, telefon web kamerası olarak eklenmişse telefon). Seçilen `deviceId` ile `getUserMedia` açılır; izin verildikten sonra aygıt adları dolar, yeni aygıt eklenince liste kendiliğinden yenilenir. Başlıkta açık kameranın adı yazar. Telefonu kamera yapmak için Windows Phone Link ("telefonu web kamerası olarak kullan", Android 14+) veya DroidCam/Iriun gibi bir sanal kamera uygulaması gerekir.
+- **Öneri yalnızca oynayan tarafa:** Eğitmen kutusundaki **Öneri:** seçimi (`#mySide`: `Ben · Beyaz`, `Ben · Siyah`, `İki taraf`) ile öneri ve "Son hamlemi değerlendir" yalnızca seçilen tarafın sırasında çalışır; sıra rakipteyken bu düğmeler kilitlenir, otomatik öneri çalışmaz ve başlık `Beyaz oynar · Siz` / `Siyah oynar · Rakip` gösterir. Tercih `localStorage` (`vezir.mySide`) içinde hatırlanır.
 - **Yerel sunucu:** `python sunucu.py --port 8775` → `http://127.0.0.1:8775/`. `/api/vision` (`usb`, `sim`, `screen`), `/api/vision-reset`, `/api/kayit`, `/api/state`, `/api/hint`, `/api/archive` uçları.
 
 ## Kurulum ve çalıştırma
@@ -38,7 +40,7 @@ python oturum_test.py    # oyun oturumu ve pozisyonlar
 | `core/ihlal.py` | `ihlal_analiz`, `IhlalBekci`, Türkçe kural mesajları |
 | `core/kurallar.py`, `core/tahta.py`, `core/takip.py` | Kural motoru, tahta ve kamera takipçisi |
 | `arayuz.py` | Gömülü ön yüz (`MODULLER`: `app.js`, `board.js`, `kayit.js`, three.js) |
-| `web/index.html`, `web/stil.css` | Ekran analizi butonu, uyarı bandı, taş listesi, FPS satırı |
+| `web/index.html`, `web/stil.css` | Ekran analizi butonu, kamera seçici, "Öneri: Ben" seçimi, uyarı bandı, taş listesi, FPS satırı |
 | `model/ekran_taslar.npz` | 156 şablonluk ekran taş bankası (gray, alpha, label, set) |
 | `model/satranc_kare.onnx`, `model/simulator.onnx` | Kamera ve 3B simülatör modelleri |
 | `usb_ses.py`, `KameraWin.cs`, `sesli_masa.py` | USB kamera/ses yardımcıları ve ekransız masa |
@@ -52,6 +54,6 @@ Ayrıntılar `Atif.txt` içindedir. Ekran taş şablonları chess.com ve lichess
 
 ## Sınırlar
 
-- Fiziksel USB kamera bağlı olmadığı için gerçek maksimum kamera FPS'i ve canlı ekran yakalama FPS'i bu sürümde ölçülmemiştir; tarayıcı mock'u ve sentetik ekran görüntüleriyle doğrulama yapılmıştır.
+- Kamera seçici ve en yüksek FPS ayarı Chrome'da gerçek aygıtlarla sınandı (USB Camera 0c45:636d → 120 FPS, Chicony laptop kamerası → 30 FPS). Canlı ekran yakalama FPS'i ve telefon web kamerası bu sürümde ölçülmemiştir; ekran analizi sentetik görüntüler ve tarayıcı mock'u ile doğrulanmıştır.
 - `source=sim` (3B tahtadan `simulator.onnx`) bazı karelerde anlamsız tahmin verebilir; kamera modeli `satranc_kare.onnx` ve ekran yolu bu sürümde test edilmiştir.
 - Stockfish ve espeak-ng bu pakette dağıtılmaz; `/api/review` ve `/api/kayit-ses` onlar olmadan 400 dönebilir.
