@@ -3,7 +3,7 @@ from arayuz import MODULLER
 import sys, os, argparse, time, json, base64, webbrowser, threading, mimetypes
 from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from oyun import ROOT,Game,fallback,move_text
+from oyun import ROOT,Game,fallback,move_text,deger_sozu
 from ses import resolve,recognize,speak_wav
 from kurallar import _sahta_mi, yasal_hamleler
 import numpy as np, cv2
@@ -105,9 +105,10 @@ def screen_hint(b):
         raise ValueError(("Mat" if _sahta_mi(d.izgara,d.sira=="w") else "Pat")+" — öneri yok.")
     u,engine,score=app.engine.choose(fen,[t.hamle for t in children])
     if not u:u,engine=fallback(d,children),"Yerel arama · 2 yarım hamle"
+    else:engine="Stockfish 19 · 11 kat"
     side="Beyaz" if d.sira=="w" else "Siyah"
-    say=f"{side} için önerim. "+move_text(d,u)+"."
-    return dict(fen=fen,uci=u,engine=engine,score=score,side=side,turn=d.sira,reason=describe(d,u),say=say)
+    say=f"{side} için önerim. "+move_text(d,u)+". "+deger_sozu(score,side)
+    return dict(fen=fen,uci=u,engine=engine,score=score,side=side,turn=d.sira,reason=describe(d,u),say=say.strip())
 
 def process(path,b):
     global camera

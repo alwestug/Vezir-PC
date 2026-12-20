@@ -17,6 +17,23 @@ def move_text(d,u):
         return "Kısa rok" if u[2]=='g' else "Uzun rok"
     return f"{NAMES[p]}, {say_square(u)}, {say_square(u[2:])}" + (f", terfi {NAMES[u[4].upper()]}" if len(u)==5 else "")
 
+def deger_sozu(score, side):
+    """Stockfish skorunu ('cp 26', 'mate 3') Türkçe değerlendirme cümlesine çevirir."""
+    try:
+        tur, deger = str(score).split()[:2]
+        n = int(deger)
+    except (ValueError, TypeError):
+        return ""
+    if tur == "cp":
+        p = n / 100.0
+        if abs(p) < 0.05:
+            return "Değerlendirme eşit."
+        return f"Değerlendirme {side} lehine {'artı' if p > 0 else 'eksi'} {abs(p):.1f} piyon.".replace(".", ",")
+    if tur == "mate":
+        return f"{side} {abs(n)} hamlede mat edebilir." if n > 0 else f"{side} mat tehdidi altında."
+    return ""
+
+
 def engine_args():
     for a in [os.getenv("STOCKFISH"),ROOT/"model"/"stockfish",ROOT/"model"/"stockfish.exe",shutil.which("stockfish"),"/usr/games/stockfish"]:
         if a and Path(a).is_file(): return [str(a)]

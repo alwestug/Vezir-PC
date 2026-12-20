@@ -76,8 +76,9 @@ def lesson(g,profile='best'):
     reason=describe(g.d,u)
     if profile=='practice':
         reason=('Alıştırma hamlesi. En iyi yanıtı sen bul.' if pick!=top else 'Kontrollü hata adayı bulunmadı. En güçlü hamle seçildi.')
+    deger=deger_sozu(f"{pick.get('kind','')} {pick.get('raw','')}",side)
     return dict(rev=g.rev,uci=u,engine="Stockfish · "+str(pick['depth'])+" kat",side=side,
-        say=f"{side} için önerim. "+move_text(g.d,u)+".",mode=profile,
+        say=f"{side} için önerim. "+move_text(g.d,u)+"."+((" "+deger) if deger else ""),mode=profile,
         reason=reason,variation=pick['pv'],options=[x['uci'] for x in rows[:3]],deliberate=pick!=top and profile=='practice')
 
 def review(g):
