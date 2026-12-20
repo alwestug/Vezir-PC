@@ -2,11 +2,11 @@
 
 Vezir; 3B satranç tahtası, USB kamera, fotoğraf simülatörü ve **ekran paylaşımı analizi** sunan; gerçek tahta görüntüsünden (kamera veya ekran paylaşımı) taşları tanıyıp yasal hamleleri izleyen ve **Stockfish 19** ile hamle öneren yerel bir satranç uygulamasıdır. Bu depo 20 Aralık 2026 demo sürümünü içerir (18 Aralık ekran analizi/taş tanıma/kamera FPS + 19 Aralık kamera seçici ve "öneri yalnızca oynayan tarafa" + 20 Aralık onarımlar, anlık sesli öneri ve Stockfish).
 
-## Tanıtım videosu (60 sn, altyazılı)
+## Tanıtım videosu (88 saniye, altyazısız)
 
-`docs/demo/Vezir-Tanitim-60sn.mp4` — 1920×1080, H.264/AAC, **60,65 sn**, Türkçe anlatım (Microsoft Tolga, tr-TR TTS) ve gömülü altyazı; ayrıca `docs/demo/altyazi.srt` (SRT). Projenin neler yaptığını altı sahnede anlatır: 3B oyun + Stockfish 19 önerisi, kamera modu (gerçek tahta), ekran analizi + anlık sesli öneri, "Bu yanlış" kural uyarısı, GitHub. Sahneler uygulamanın kendi ekran görüntüleriyle (3B oyun, kamera, ekran paylaşımı, kural uyarısı, GitHub) oluşturulmuştur; bu tanıtım videosu yarışma şartnamesindeki "kesintisiz, kurgusuz canlı çalışma" demo kaydından ayrıdır.
+▶ **YouTube Shorts:** [Satranç Koçu Vezir](https://youtube.com/shorts/MhZSR9k_h58) — **88 saniye, altyazısız** demo kaydı (yarışma şartnamesindeki 30–90 saniye aralığına uygun). Projenin neler yaptığını gösterir: 3B oyun + Stockfish 19 önerisi, kamera modu (gerçek tahta), ekran analizi + anlık sesli öneri, "Bu yanlış" kural uyarısı, GitHub.
 
-**YouTube Shorts — 88 saniye, altyazısız:** ▶ [Satranç Koçu Vezir](https://youtube.com/shorts/MhZSR9k_h58) — 30–90 saniye demo kaydı.
+Ek olarak depoda 60 saniyelik altyazılı tanıtım da vardır: `docs/demo/Vezir-Tanitim-60sn.mp4` (1920×1080, H.264/AAC, 60,65 sn, Türkçe anlatım + gömülü altyazı) ve `docs/demo/altyazi.srt`. Bu, yukarıdaki 88 saniyelik altyazısız demo kaydından ayrı bir tanıtım videosudur.
 
 ## Özellikler
 
