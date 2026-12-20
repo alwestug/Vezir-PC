@@ -6,7 +6,7 @@ Vezir; 3B satranç tahtası, USB kamera, fotoğraf simülatörü ve **ekran payl
 
 `docs/demo/Vezir-Tanitim-60sn.mp4` — 1920×1080, H.264/AAC, **60,65 sn**, Türkçe anlatım (Microsoft Tolga, tr-TR TTS) ve gömülü altyazı; ayrıca `docs/demo/altyazi.srt` (SRT). Projenin neler yaptığını altı sahnede anlatır: 3B oyun + Stockfish 19 önerisi, kamera modu (gerçek tahta), ekran analizi + anlık sesli öneri, "Bu yanlış" kural uyarısı, GitHub. Sahneler uygulamanın kendi ekran görüntüleriyle (3B oyun, kamera, ekran paylaşımı, kural uyarısı, GitHub) oluşturulmuştur; bu tanıtım videosu yarışma şartnamesindeki "kesintisiz, kurgusuz canlı çalışma" demo kaydından ayrıdır.
 
-**YouTube Shorts:** ▶ [Satranç Koçu Vezir](https://youtube.com/shorts/MhZSR9k_h58)
+**YouTube Shorts (88 sn, altyazısız):** ▶ [Satranç Koçu Vezir](https://youtube.com/shorts/MhZSR9k_h58) — 30–90 sn demo kaydı.
 
 ## Özellikler
 
