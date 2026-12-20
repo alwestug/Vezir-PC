@@ -107,7 +107,8 @@ def screen_hint(b):
     if not u:u,engine=fallback(d,children),"Yerel arama · 2 yarım hamle"
     else:engine="Stockfish 19 · 11 kat"
     side="Beyaz" if d.sira=="w" else "Siyah"
-    say=f"{side} için önerim. "+move_text(d,u)+". "+deger_sozu(score,side)
+    soz="Buraya oyna" if int(u[3])<=4 else "Şuraya oyna"
+    say=f"{soz}: "+move_text(d,u)+". "+f"{side} için önerim. "+deger_sozu(score,side)
     return dict(fen=fen,uci=u,engine=engine,score=score,side=side,turn=d.sira,reason=describe(d,u),say=say.strip())
 
 def process(path,b):

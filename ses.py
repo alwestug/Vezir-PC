@@ -14,6 +14,8 @@ def normalize(s):
     return re.sub(r"\s+"," ",s.replace("İ","i").replace("I","ı").lower().replace("’","").replace("'","").strip(" .!?")).strip()
 def resolve(d,txt,legal):
     txt=normalize(txt)
+    if txt in ("buraya oyna","şuraya oyna","buraya","şuraya","öneriyi söyle","tekrar söyle"):return "screen-hint"
+    if txt in ("sesi kapat","sessiz","sus"):return "screen-mute"
     if txt in ("öner","öneri","hamle öner","sonraki hamle","hamle önerisi","yardım"):return "hint"
     if txt in ("geri","geri al","hamleyi geri al"):return "undo"
     if txt in ("kısa rok","uzun rok"):
@@ -40,7 +42,9 @@ lock=threading.Lock()
 model=None
 grammar=None
 _ACTIONS=("öner","öneri","hamle öner","sonraki hamle","hamle önerisi",
-          "yardım","geri al","hamleyi geri al","kısa rok","uzun rok")
+          "yardım","geri al","hamleyi geri al","kısa rok","uzun rok",
+          "buraya oyna","şuraya oyna","buraya","şuraya","öneriyi söyle","tekrar söyle",
+          "sesi kapat","sessiz","sus")
 _STOP="yapma hayır iptal değil dokuz sıfır on oynama alma istemiyorum yanlış dur bekle".split()
 
 def _grammars(v):
