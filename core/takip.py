@@ -29,6 +29,7 @@ from tahta import FEN_HARFI
 
 HARF_SINIF = {h: i for i, h in enumerate(FEN_HARFI) if h}
 HARF_SINIF["."] = 0
+_BASLANGIC = "rnbqkbnr" + "p" * 8 + "." * 32 + "P" * 8 + "RNBQKBNR"
 
 
 def durum_sinif(d: Durum) -> np.ndarray:
@@ -57,6 +58,23 @@ def _gecerli(d: Durum) -> bool:
     if any(x in "Pp" for x in g[:8] + g[56:]):
         return False
     return not _sahta_mi(g, d.sira == "b")  # sırası olmayan taraf şahta olamaz
+
+
+def _makul(d: Durum) -> bool:
+    """Dayanaksız (soğuk) başlangıçta ek sağlamlık: satranç dizilimine benzemeli.
+    Rastgele bir sahne/oda görüntüsünün 64 kareye dağıttığı onlarca taş buraya takılır."""
+    g = "".join(d.izgara)
+    for k in "KQRBNP":
+        if g.count(k) > 16:
+            return False
+    for k in "kqrbnp":
+        if g.count(k) > 16:
+            return False
+    if g.count("P") > 8 or g.count("p") > 8:
+        return False
+    if g.count("K") != 1 or g.count("k") != 1:
+        return False
+    return 2 <= sum(g.count(x) for x in "KQRBNP") + sum(g.count(x) for x in "kqrbnp") <= 32
 
 
 class Takipci:
@@ -131,6 +149,13 @@ class Takipci:
         ters = "b" if sira == "w" else "w"
         serbest_iki = [x for x in (izgaradan(satirlar, ters), serbest_d) if _gecerli(x)]
 
+        # Yeni oyun: tahta başlangıç dizilimine döndüyse zinciri sıfırla (eski konumdan 2 yarım
+        # hamlede başlangıca ulaşılamaz; aksi hâlde takip birkaç kare "doğrulanamadı" der).
+        if self.durum is not None:
+            serbest_metin = "".join(FEN_HARFI[int(k)] or "." for k in serbest)
+            if serbest_metin == _BASLANGIC and "".join(self.durum.izgara) != _BASLANGIC:
+                self.sifirla()
+
         if self.durum is None and self.baslangictan:
             b = baslangic()
             if float(logp[idx, durum_sinif(b)].sum()) > serbest_puan - self.esik:
@@ -138,9 +163,12 @@ class Takipci:
         if self.durum is None and serbest_iki and \
                 (olasilik.reshape(64, 13).max(1) >= self.soguk_guven).all():
             # dayanak yok (oyun ortadan başladı ya da takip tamamen koptu): ağ her kareden eminse
-            # takip bu tahminden başlar; sıra yanlış seçildiyse 2 yarım hamlelik arama düzeltir
-            self.durum = serbest_iki[-1]
-            self.serbest_son = serbest_iki[:-1]
+            # takip bu tahminden başlar; sıra yanlış seçildiyse 2 yarım hamlelik arama düzeltir.
+            # Soğuk başlangıçta ayrıca dizilimin satranç gibi görünmesi şart (_makul).
+            uygun = [x for x in serbest_iki if _makul(x)]
+            if uygun:
+                self.durum = uygun[-1]
+                self.serbest_son = uygun[:-1]
 
         varsayimlar = ([(self.durum, 0)] if self.durum is not None else []) + [(x, 1) for x in self.serbest_son]
         if varsayimlar:

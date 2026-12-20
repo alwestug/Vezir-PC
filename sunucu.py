@@ -22,7 +22,7 @@ camera=None
 virtual=None
 ekran=None
 ekran_takip=None
-tracks={src:Takipci() for src in ("usb","sim")}
+tracks={src:Takipci(soguk_guven=0.55) for src in ("usb","sim")}
 ihlal_bekci={src:IhlalBekci() for src in ("usb","sim")}
 replay=Kayit()
 def match_physical(position, game):
