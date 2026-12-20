@@ -2,6 +2,10 @@
 
 Vezir; 3B satranç tahtası, USB kamera, fotoğraf simülatörü ve **ekran paylaşımı analizi** sunan; gerçek tahta görüntüsünden (kamera veya ekran paylaşımı) taşları tanıyıp yasal hamleleri izleyen ve **Stockfish 19** ile hamle öneren yerel bir satranç uygulamasıdır. Bu depo 20 Aralık 2026 demo sürümünü içerir (18 Aralık ekran analizi/taş tanıma/kamera FPS + 19 Aralık kamera seçici ve "öneri yalnızca oynayan tarafa" + 20 Aralık onarımlar, anlık sesli öneri ve Stockfish).
 
+## Tanıtım videosu (60 sn, altyazılı)
+
+`docs/demo/Vezir-Tanitim-60sn.mp4` — 1920×1080, H.264/AAC, **60,65 sn**, Türkçe anlatım (Microsoft Tolga, tr-TR TTS) ve gömülü altyazı; ayrıca `docs/demo/altyazi.srt` (SRT). Projenin neler yaptığını altı sahnede anlatır: 3B oyun + Stockfish 19 önerisi, kamera modu (gerçek tahta), ekran analizi + anlık sesli öneri, "Bu yanlış" kural uyarısı, GitHub. Sahneler uygulamanın kendi ekran görüntüleriyle (3B oyun, kamera, ekran paylaşımı, kural uyarısı, GitHub) oluşturulmuştur; bu tanıtım videosu yarışma şartnamesindeki "kesintisiz, kurgusuz canlı çalışma" demo kaydından ayrıdır.
+
 ## Özellikler
 
 - **Stockfish 19 motoru (pakete dahil):** `model/stockfish.exe` (Windows x86-64, resmî Stockfish 19 sürümü, GPL-3.0; lisans `model/stockfish-COPYING.txt`). `oyun.py` motoru `STOCKFISH` ortam değişkeni, `model/stockfish(.exe)` veya PATH üzerinden bulur. **Öneri al**, **Oynat**, **Son hamlemi değerlendir**, eğitmen yaklaşımları (`En güçlü hamle`, `Konumsal oyun`, `Saldırgan oyun`, `Alıştırma · hatayı bul`) ve ekran analizindeki anlık öneri artık gerçek Stockfish analiziyle çalışır: hamle, yaklaşık skor ("Değerlendirme Beyaz lehine artı 0,3 piyon.") ve örnek devam okunur. Motor bulunamazsa uygulama yerel 2 yarım hamle aramasına düşer. `oturum_test.py --motor` dört eğitmen modunu ve hamle değerlendirmesini Stockfish ile sınar.

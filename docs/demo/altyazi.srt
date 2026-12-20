@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:03,816
+Vezir: gerçek satranç tahtasını gören,
+
+2
+00:00:03,816 --> 00:00:06,885
+hamleleri takip eden ve Stockfish 19 ile
+
+3
+00:00:06,885 --> 00:00:11,170
+tavsiye veren bir satranç stüdyosu.
+
+4
+00:00:11,170 --> 00:00:13,866
+Önce 3 boyutlu tahtada oyun.
+
+5
+00:00:13,866 --> 00:00:17,235
+e2–e4 oynanınca Stockfish devreye giriyor;
+
+6
+00:00:17,235 --> 00:00:22,265
+en güçlü hamleyi, örnek devamı ve skoru söylüyor.
+
+7
+00:00:22,265 --> 00:00:25,697
+Kamera modunda USB kamera ya da telefonla
+
+8
+00:00:25,697 --> 00:00:28,606
+gerçek tahta okunuyor. Taşlar tanınıyor,
+
+9
+00:00:28,606 --> 00:00:31,442
+hamle takip ediliyor; sıra size gelince
+
+10
+00:00:31,442 --> 00:00:34,215
+öneri otomatik geliyor.
+
+11
+00:00:34,215 --> 00:00:37,303
+Ekran paylaşımında chess.com tahtası
+
+12
+00:00:37,303 --> 00:00:39,428
+saniyede birkaç kez okunuyor.
+
+13
+00:00:39,428 --> 00:00:41,773
+Sıra sizdeyken Stockfish önerisi
+
+14
+00:00:41,773 --> 00:00:44,485
+anında sesli okunuyor.
+
+15
+00:00:44,485 --> 00:00:47,296
+Kurala aykırı bir hamlede ise ekranda
+
+16
+00:00:47,296 --> 00:00:51,395
+“Bu yanlış” uyarısı çıkıyor ve seslendiriliyor.
+
+17
+00:00:51,395 --> 00:00:55,725
+Tüm kod, Stockfish 19 ve dokümantasyon GitHub'da:
+
+18
+00:00:55,725 --> 00:01:00,650
+github.com/alwestug/Vezir-PC · Açık kaynak
+
