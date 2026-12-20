@@ -3,13 +3,14 @@ from arayuz import MODULLER
 import sys, os, argparse, time, json, base64, webbrowser, threading, mimetypes
 from urllib.parse import urlsplit
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from oyun import ROOT,Game
+from oyun import ROOT,Game,fallback,move_text
 from ses import resolve,recognize,speak_wav
+from kurallar import _sahta_mi, yasal_hamleler
 import numpy as np, cv2
 from tahta import Tanima, FEN_HARFI
 from takip import durum_fen
 from takip_hizli import Takipci
-from egitmen import lesson,review,archive
+from egitmen import lesson,review,archive,describe
 from gorus import prob
 from kamera_kaydi import Kayit
 from ekran import EkranTani,EkranTakip
@@ -89,6 +90,25 @@ def read_image(body):
     return dict(source=source,raw=raw,fen=durum_fen(d),tracked=bool(ok),steps=steps,ms=ms,ihlal=ihlal,
                 confidence=round(float(p.max(-1).mean())*100,1),sync=sync)
 
+def screen_hint(b):
+    """Ekranda takip edilen son onaylı konum için anlık hamle önerisi (oyun kaydından bağımsız)."""
+    if ekran_takip is None or ekran_takip.son is None:
+        raise ValueError("Ekranda tahta henüz tanınmadı.")
+    d=ekran_takip.son
+    dort=" ".join(durum_fen(d).split()[:4])
+    fen=dort+" 0 1"
+    istenen=" ".join(str(b.get("fen","")).split()[:4])
+    if istenen and istenen!=dort:
+        raise ValueError("Ekran konumu değişti.")
+    children=yasal_hamleler(d)
+    if not children:
+        raise ValueError(("Mat" if _sahta_mi(d.izgara,d.sira=="w") else "Pat")+" — öneri yok.")
+    u,engine,score=app.engine.choose(fen,[t.hamle for t in children])
+    if not u:u,engine=fallback(d,children),"Yerel arama · 2 yarım hamle"
+    side="Beyaz" if d.sira=="w" else "Siyah"
+    say=f"{side} için önerim. "+move_text(d,u)+"."
+    return dict(fen=fen,uci=u,engine=engine,score=score,side=side,turn=d.sira,reason=describe(d,u),say=say)
+
 def process(path,b):
     global camera
     if path in ("/api/kayit","/api/kayit-ses"):
@@ -109,6 +129,7 @@ def process(path,b):
         b["text"]=recognize(base64.b64decode(b["pcm"],validate=True))
     with app.lock:
         if path=="/api/state":return app.state()
+        if path=="/api/screen-hint":return screen_hint(b)
         if app.rev!=b.get("rev"):raise ValueError("Konum değişti. Yeniden deneyin.")
         if path=="/api/new":app.reset()
         elif path=="/api/undo":app.undo()
